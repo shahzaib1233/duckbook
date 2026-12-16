@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { Resend } from 'resend';
-import { join } from 'path';
+import { basename, join } from 'path';
 import { readFile } from 'fs/promises';
 import { CONTACT_EMAIL } from '../../config/constants';
 import { checkIpRateLimit, getClientIp } from '../../../lib/rate-limit-ip';
@@ -49,7 +49,7 @@ export async function POST(request: NextRequest) {
     
     if (manuscript_file && manuscript_file !== 'No file uploaded') {
       try {
-        const filePath = join(process.cwd(), 'public', 'uploads', manuscript_file);
+        const filePath = join(process.cwd(), 'uploads', basename(String(manuscript_file)));
         const fileBuffer = await readFile(filePath);
         attachments.push({
           filename: manuscript_file,
@@ -62,7 +62,7 @@ export async function POST(request: NextRequest) {
 
     if (book_cover_file && book_cover_file !== 'No file uploaded') {
       try {
-        const filePath = join(process.cwd(), 'public', 'uploads', book_cover_file);
+        const filePath = join(process.cwd(), 'uploads', basename(String(book_cover_file)));
         const fileBuffer = await readFile(filePath);
         attachments.push({
           filename: book_cover_file,

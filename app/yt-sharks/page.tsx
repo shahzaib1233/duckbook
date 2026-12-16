@@ -2,6 +2,7 @@
 
 import React, { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import Header from '../components/Header';
 import Image from 'next/image';
 import { Barlow, Barlow_Condensed } from 'next/font/google';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -122,100 +123,7 @@ const ShapedCard = ({
 /*  HEADER — pill-shaped white nav                                            */
 /* -------------------------------------------------------------------------- */
 
-const NAV_LINKS = [
-  { href: '/', label: 'Home' },
-  { href: '/about', label: 'About' },
-  { href: '/books', label: 'Books' },
-  { href: '/authors', label: 'Author' },
-  { href: '/services', label: 'Services' },
-  { href: '/yt-sharks', label: 'Youtube', active: true },
-  { href: '/news', label: 'Events' },
-  { href: '/careers', label: 'Careers' },
-];
 
-const YtSharksHeader = () => {
-  const [isOpen, setIsOpen] = useState(false);
-  return (
-    <header className="sticky top-0 z-50 pt-3 sm:pt-4 bg-white/0">
-      <div className="max-w-[1240px] mx-auto px-3 sm:px-5 lg:px-8">
-        <div className="relative bg-white rounded-full shadow-[0_8px_26px_-12px_rgba(0,0,0,0.14)] pl-3 pr-3 sm:pl-4 sm:pr-2 py-1.5 sm:py-2 flex items-center justify-between gap-3">
-          <Link href="/" className="flex items-center shrink-0">
-            <Image
-              src="/images/duck-logo-final.png"
-              alt="Duck Book Writers"
-              width={159}
-              height={159}
-              className="object-contain w-[80px] h-[42px] sm:w-[100px] sm:h-[50px] lg:w-[116px] lg:h-[56px]"
-              priority
-            />
-          </Link>
-
-          <nav className="hidden lg:flex items-center gap-4 xl:gap-6 2xl:gap-7">
-            {NAV_LINKS.map((l) => (
-              <Link
-                key={l.href}
-                href={l.href}
-                className={`text-[13px] xl:text-[14px] whitespace-nowrap transition-colors ${
-                  l.active
-                    ? 'text-neutral-900 font-bold'
-                    : 'text-neutral-800 font-medium hover:text-[#F1B300]'
-                }`}
-              >
-                {l.label}
-              </Link>
-            ))}
-          </nav>
-
-          <div className="flex items-center gap-2 shrink-0">
-            <Link
-              href="#calendly"
-              className="hidden sm:inline-flex items-center justify-center bg-[#F1B300] hover:bg-[#dba200] text-white text-[13px] xl:text-[14px] font-bold px-5 xl:px-6 py-2 xl:py-2.5 rounded-full transition-colors"
-            >
-              Contact
-            </Link>
-            <button
-              type="button"
-              onClick={() => setIsOpen((v) => !v)}
-              className="lg:hidden p-2 text-neutral-900"
-              aria-label="Toggle menu"
-            >
-              {isOpen ? <X size={22} /> : <Menu size={22} />}
-            </button>
-          </div>
-        </div>
-
-        {isOpen && (
-          <div className="lg:hidden mt-2 bg-white rounded-3xl shadow-xl px-5 py-4">
-            <ul className="space-y-1">
-              {NAV_LINKS.map((l) => (
-                <li key={l.href}>
-                  <Link
-                    href={l.href}
-                    onClick={() => setIsOpen(false)}
-                    className={`block py-2.5 text-base ${
-                      l.active ? 'text-neutral-900 font-bold' : 'text-neutral-800'
-                    }`}
-                  >
-                    {l.label}
-                  </Link>
-                </li>
-              ))}
-              <li className="pt-2">
-                <Link
-                  href="#calendly"
-                  onClick={() => setIsOpen(false)}
-                  className="inline-flex items-center justify-center bg-[#F1B300] text-white font-bold px-6 py-2.5 rounded-full"
-                >
-                  Contact
-                </Link>
-              </li>
-            </ul>
-          </div>
-        )}
-      </div>
-    </header>
-  );
-};
 
 /* -------------------------------------------------------------------------- */
 /*  HERO                                                                      */
@@ -963,7 +871,7 @@ const RightFit = () => (
 export default function YtSharksPage() {
   return (
     <main className="min-h-screen bg-white overflow-x-hidden">
-      <YtSharksHeader />
+      <Header />
       <Hero />
       <StatsAndCalendly />
       <VideosWeCreated />

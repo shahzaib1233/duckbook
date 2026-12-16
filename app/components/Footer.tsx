@@ -100,7 +100,7 @@ export default function Footer() {
             <div className="min-w-0">
               <h4 className={footerColTitle}>Resources</h4>
               <ul className="space-y-3">
-                <li><Link href="/book-to-video#calendly" className={footerLinkClass}>How it works</Link></li>
+                <li><Link href="/book-to-video" className={footerLinkClass}>How it works</Link></li>
                 <li><Link href="/news" className={footerLinkClass}>Writing &amp; publishing blog</Link></li>
                 <li><Link href="/authors" className={footerLinkClass}>For authors</Link></li>
                 <li><Link href="/books" className={footerLinkClass}>Books</Link></li>

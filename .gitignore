@@ -90,3 +90,6 @@ jspm_packages/
 
 # Local scratch HTML dumps (do not commit)
 .yt-channel.html
+
+# Files uploaded through the site
+uploads/
