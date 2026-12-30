@@ -188,24 +188,9 @@ const Hero = () => (
           </Reveal>
         </div>
 
-        {/* Right visual — contact form + badges */}
+        {/* Right visual — contact form */}
         <Reveal y={30} delay={0.2} className="relative mx-auto w-full max-w-[500px]">
-          <div>
-            <ContactFormCard defaultProject="book to film" source="Book to Film Hero" />
-          </div>
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-            <div className="bg-white rounded-2xl shadow-sm ring-1 ring-black/5 px-3.5 py-2.5 flex items-center gap-2">
-            <Clock size={18} className="text-[#F1B300]" />
-            <div className="leading-tight">
-              <p className="font-bold text-[13px] text-[#1A2233]">14 Days</p>
-              <p className="text-[10px] text-neutral-500">Turnaround</p>
-            </div>
-          </div>
-          <div className="bg-white rounded-2xl shadow-sm ring-1 ring-black/5 px-3.5 py-2.5 flex items-center gap-2">
-            <Award size={18} className="text-[#17B0A0]" />
-            <p className="font-bold text-[12px] text-[#1A2233] leading-tight">Golden Laurel<br />Winner</p>
-          </div>
-          </div>
+          <ContactFormCard defaultProject="book to film" source="Book to Film Hero" />
         </Reveal>
       </div>
     </div>
