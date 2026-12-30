@@ -140,7 +140,7 @@ export default function Footer() {
                   <span className="text-slate-300 select-none" aria-hidden>
                     ·
                   </span>
-                  <a href="tel:+13464637721" className="whitespace-nowrap text-slate-600 hover:text-slate-900">
+                  <a href="tel:+13464885750" className="whitespace-nowrap text-slate-600 hover:text-slate-900">
                     Main: {CONTACT_PHONE}
                   </a>
                 </div>

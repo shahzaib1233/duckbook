@@ -96,7 +96,7 @@ const HeroFormSection = () => {
   return (
     <section className="relative w-full min-h-[400px] bg-white py-8 lg:py-12 overflow-x-hidden">
       <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-8 lg:gap-16 items-center">
           {/* Left Side: Contact Form */}
           <motion.div
             className="space-y-8"
@@ -259,7 +259,7 @@ const HeroFormSection = () => {
           >
 
             {/* Book Display */}
-            <div className="relative w-full max-w-[800px] sm:max-w-[900px] lg:max-w-[1000px] h-[600px] sm:h-[700px] lg:h-[800px] mx-auto lg:mx-0">
+            <div className="relative w-full max-w-[800px] sm:max-w-[900px] lg:max-w-[1000px] h-[280px] sm:h-[500px] md:h-[560px] lg:h-[800px] mx-auto lg:mx-0">
               
               {/* Center Book */}
               <motion.div
@@ -273,7 +273,7 @@ const HeroFormSection = () => {
                   ease: "easeInOut"
                 }}
               >
-                <div className="relative w-48 h-60 sm:w-80 sm:h-96 md:w-96 md:h-[448px] lg:w-[448px] lg:h-[512px] group">
+                <div className="relative w-36 h-52 sm:w-80 sm:h-96 md:w-96 md:h-[448px] lg:w-[448px] lg:h-[512px] group">
                   <Image
                     src="/images/books/book1.jpg"
                     alt="Award Winning Book 1"
@@ -298,7 +298,7 @@ const HeroFormSection = () => {
                   delay: 0.5
                 }}
               >
-                <div className="relative w-64 h-80 sm:w-72 sm:h-88 lg:w-80 lg:h-96 group">
+                <div className="relative w-28 h-40 sm:w-72 sm:h-88 lg:w-80 lg:h-96 group">
                   <Image
                     src="/images/books/book2.jpg"
                     alt="Award Winning Book 2"
@@ -311,7 +311,7 @@ const HeroFormSection = () => {
 
               {/* Right Book */}
               <motion.div
-                className="hidden sm:block absolute top-1/2 right-1/4 transform translate-x-1/2 -translate-y-1/2 z-0"
+                className="absolute top-1/2 right-1/4 transform translate-x-1/2 -translate-y-1/2 z-0"
                 animate={{
                   y: [-8, 8, -8],
                   rotate: [25, 25, 25]
@@ -323,7 +323,7 @@ const HeroFormSection = () => {
                   delay: 1
                 }}
               >
-                <div className="relative w-48 h-64 sm:w-72 sm:h-88 lg:w-80 lg:h-96 group">
+                <div className="relative w-28 h-40 sm:w-72 sm:h-88 lg:w-80 lg:h-96 group">
                   <Image
                     src="/images/books/book3.jpg"
                     alt="Award Winning Book 3"
@@ -340,7 +340,7 @@ const HeroFormSection = () => {
         
         {/* Section Heading - Below form and books */}
         <motion.div
-          className="text-center pt-8 pb-2"
+          className="text-center pt-2 lg:pt-8 pb-2"
           initial={{ opacity: 0, y: -30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: false }}

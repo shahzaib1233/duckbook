@@ -305,7 +305,7 @@ call_source      → "calendly"
 - Personalized greeting
 - Project summary table (service, budget, audience, challenges, goals, timeline, experience)
 - "Book Your Meeting Now" button → Calendly link
-- Contact info: +1 (346) 463-7721 / contact@duckbookwriters.com
+- Contact info: +1 (346) 488-5750 / contact@duckbookwriters.com
 
 **Sent via:** SMTP (`from: contact@duckbookwriters.com`)
 

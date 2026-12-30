@@ -69,7 +69,7 @@ export default function PrivacyPage() {
         </Section>
 
         <Section title="11. Contact">
-          <p>For privacy-related questions, contact us at <a href="mailto:contact@duckbookwriters.com" className="text-amber-600 hover:underline">contact@duckbookwriters.com</a> or call <a href="tel:+13464637721" className="text-amber-600 hover:underline">+1 (346) 463-7721</a>.</p>
+          <p>For privacy-related questions, contact us at <a href="mailto:contact@duckbookwriters.com" className="text-amber-600 hover:underline">contact@duckbookwriters.com</a> or call <a href="tel:+13464885750" className="text-amber-600 hover:underline">+1 (346) 488-5750</a>.</p>
         </Section>
       </main>
       <Footer />

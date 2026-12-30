@@ -1,5 +1,5 @@
 export const CONTACT_EMAIL = 'contact@duckbookwriters.com';
-export const CONTACT_PHONE = '+1 (346) 463-7721';
+export const CONTACT_PHONE = '+1 (346) 488-5750';
 export const COMPANY_NAME = 'Duck Book Writers';
 /** Full scheduling URL from Calendly (Share → Add to website, ya browser bar se). Override via Vercel / `.env.local`: `NEXT_PUBLIC_CALENDLY_URL`. */
 export const CALENDLY_LINK =

@@ -25,10 +25,10 @@ const Header = () => {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    // The home page header floats over the hero, below the top banner
+    // The home page header floats over the hero
     <header
       className={`z-50 bg-transparent pt-3 sm:pt-4 ${
-        isHomePage ? 'absolute left-0 right-0 top-[40px] sm:top-[44px]' : 'sticky top-0'
+        isHomePage ? 'absolute left-0 right-0 top-0' : 'sticky top-0'
       }`}
     >
       <div className="max-w-[1240px] mx-auto px-3 sm:px-5 lg:px-8">

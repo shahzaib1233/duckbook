@@ -17,10 +17,10 @@ import {
   Menu, X, Star, Play, CheckCircle2, Clock,
   ShieldCheck, Film, Clapperboard, Sparkles, Globe, Heart, Video, Award,
   PenTool, Palette, Send, Lock, FileLock2, TrendingUp, ArrowRight, Calendar,
-  Smile, Crown, Aperture, Infinity as InfinityIcon, Hexagon, PawPrint,
+  Smile, Crown, Aperture, Infinity as InfinityIcon, Hexagon, PawPrint, FileText, ExternalLink,
 } from 'lucide-react';
 import Footer from '../components/Footer';
-import CalendlyInlineEmbed from '../components/CalendlyInlineEmbed';
+
 import ContactFormCard from '../components/ContactFormCard';
 
 const MOBILE_ROW =
@@ -188,21 +188,23 @@ const Hero = () => (
           </Reveal>
         </div>
 
-        {/* Right visual — live booking calendar + floating badges */}
+        {/* Right visual — contact form + badges */}
         <Reveal y={30} delay={0.2} className="relative mx-auto w-full max-w-[500px]">
-          <div className="overflow-hidden rounded-[20px] bg-white shadow-[0_26px_60px_-28px_rgba(0,0,0,0.3)] ring-1 ring-black/[0.05]">
-            <CalendlyInlineEmbed containerId="calendly-book-to-film-hero" heightPx={460} heightPxMobile={460} className="w-full" />
+          <div>
+            <ContactFormCard defaultProject="book to film" source="Book to Film Hero" />
           </div>
-          <div className="absolute -bottom-5 -left-2 sm:-left-5 bg-white rounded-2xl shadow-lg ring-1 ring-black/5 px-3.5 py-2.5 flex items-center gap-2 z-10">
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+            <div className="bg-white rounded-2xl shadow-sm ring-1 ring-black/5 px-3.5 py-2.5 flex items-center gap-2">
             <Clock size={18} className="text-[#F1B300]" />
             <div className="leading-tight">
               <p className="font-bold text-[13px] text-[#1A2233]">14 Days</p>
               <p className="text-[10px] text-neutral-500">Turnaround</p>
             </div>
           </div>
-          <div className="absolute -bottom-5 right-2 sm:right-4 bg-white rounded-2xl shadow-lg ring-1 ring-black/5 px-3.5 py-2.5 flex items-center gap-2 z-10">
+          <div className="bg-white rounded-2xl shadow-sm ring-1 ring-black/5 px-3.5 py-2.5 flex items-center gap-2">
             <Award size={18} className="text-[#17B0A0]" />
             <p className="font-bold text-[12px] text-[#1A2233] leading-tight">Golden Laurel<br />Winner</p>
+          </div>
           </div>
         </Reveal>
       </div>
@@ -369,7 +371,7 @@ const VideoPreview = ({ id, labels }: { id: string; labels?: [string, string] })
 
 const WAYS = [
   {
-    cornerL: 'Cinema Experience', cornerR: '10–15 Minutes · 4K', popular: false, videoId: 'ha1NneZGm7A', labels: undefined as undefined | [string, string],
+    cornerL: 'Cinema Experience', cornerR: '10–15 Minutes · 4K', popular: false, videoId: 'N7cw10-oqKk', labels: undefined as undefined | [string, string],
     title: 'Animated Short Film',
     desc: 'A comprehensive, high-retention cinematic trailer and standalone short film encapsulating your story’s most dramatic arcs, climax, and emotional core.',
     items: [
@@ -381,7 +383,7 @@ const WAYS = [
     cta: 'Explore Short Film Production', ctaFilled: false, checkColor: '#27AE60',
   },
   {
-    cornerL: 'Franchise Builder', cornerR: 'Multi-Episode Series', popular: true, videoId: 'K18Tnq7sC6M', labels: ['Ep 1: The Inciting Incident', 'Serialized Traffic'] as [string, string],
+    cornerL: 'Franchise Builder', cornerR: 'Multi-Episode Series', popular: true, videoId: 'F6ZP5x6DSTU', labels: ['Ep 1: The Inciting Incident', 'Serialized Traffic'] as [string, string],
     title: 'Animated Episodic Video Series',
     desc: 'Transform each chapter into serial animated episodes engineered for binge-watching algorithms, long-term audience retention, and recurring monetized traffic.',
     items: [
@@ -559,19 +561,31 @@ const Genres = () => (
 
 const SHOWCASE_TABS = [
   { label: 'All Projects', key: 'all' },
-  { label: 'Animated Short Films', key: 'short' },
-  { label: 'Episodic Video Series', key: 'episodic' },
-  { label: 'Character Design Samples', key: 'character' },
-  { label: 'Trailers & Clips', key: 'trailer' },
+  { label: 'Episodes', key: 'episodic' },
+  { label: 'Short Films', key: 'short' },
+  { label: '3D Cartoons', key: '3d' },
+  { label: 'Trailers', key: 'trailer' },
 ];
 
-const SHOWCASE_VIDEOS = [
-  { id: '7ChWjQ-vnEU', title: 'America Renewed: Chapter 1 Explained', desc: 'Narrative-driven chapter video turning a non-fiction manuscript into a high-retention YouTube explainer.', cats: ['all', 'episodic', 'trailer'] },
-  { id: '05OWsG4sSX8', title: 'The Ghost of Cancun — Episode 3', desc: 'The Soldier Who Chose Love Over War: a serialized military-motivation story built chapter by chapter.', cats: ['all', 'short', 'episodic', 'character'] },
-  { id: 'Ou80IomKkJ0', title: 'The Ghost of Cancun — Episode 2', desc: 'The Trainee Who Captured the Instructors: character-led episode engineered for binge retention.', cats: ['all', 'episodic', 'trailer', 'character'] },
-  { id: 'VjTJvwgJnGc', title: 'The Little Red Hen — Narrated Story', desc: 'Friendly 2D character design and lively narration for a children’s story adaptation.', cats: ['all', 'short', 'character'] },
-  { id: 'SA2N_0wqnms', title: 'America Renewed: Chapter 4 — Part 2', desc: 'Redirecting tariffs to small businesses: a multi-part chapter series keeping viewers watching episode to episode.', cats: ['all', 'short', 'episodic', 'trailer'] },
-  { id: 'NJ7s9n93pJ0', title: 'America Renewed: Chapter 3 — SS-X', desc: 'A Social Security system built on ownership, explained through clean motion graphics and voiceover.', cats: ['all', 'short', 'episodic', 'trailer', 'character'] },
+type ShowcaseVideo = { id: string; title: string; desc: string; cats: string[]; source?: 'youtube' | 'gdrive' };
+const SHOWCASE_VIDEOS: ShowcaseVideo[] = [
+  { id: 'K77yDKXjuEw', title: 'Animated Episode — Part 1', desc: 'Serialized narrative episode crafted for high viewer retention and chapter-by-chapter binge watching.', cats: ['all', 'episodic'] },
+  { id: '-yVm4IF2b7U', title: 'Animated Episode — Part 2', desc: 'Character-driven episodic storytelling turning book chapters into an engaging visual series.', cats: ['all', 'episodic'] },
+  { id: 'G4HtBU54kjk', title: 'Animated Episode — Part 3', desc: 'Continuing story arc with expressive voice acting, pacing, and custom animated scenes.', cats: ['all', 'episodic'] },
+  { id: 'TjO2mKxmXZQ', title: 'Animated Episode — Part 4', desc: 'Cliffhanger-driven episode built to grow your YouTube audience and funnel readers to your book.', cats: ['all', 'episodic'] },
+  { id: 'yLpjsNIvpuQ', title: 'Animated Short Film — Showcase 1', desc: 'Standalone cinematic adaptation bringing a book’s defining conflict and emotional core to life.', cats: ['all', 'short'] },
+  { id: 'X4EcUcoo0r4', title: 'Animated Short Film — Showcase 2', desc: 'Dramatic short film adaptation featuring bespoke scene composition and studio narration.', cats: ['all', 'short'] },
+  { id: 'v6AByaZr2WA', title: 'Animated Short Film — Showcase 3', desc: 'High-impact visual storytelling crafted to capture new readers across streaming and social.', cats: ['all', 'short'] },
+  { id: 'BZkPquCm6v8', title: 'Animated Short Film — Showcase 4', desc: 'Complete short-form cinematic adaptation with atmospheric scoring and fluid animation.', cats: ['all', 'short'] },
+  { id: 'FaV90HyywFo', title: '3D Cartoon — Production 1', desc: 'Vibrant 3D character animation and expressive worldbuilding tailored for modern audiences.', cats: ['all', '3d'] },
+  { id: 'QhOEUWK3QQE', title: '3D Cartoon — Production 2', desc: 'Stylized 3D animated storytelling with rich lighting, character rigs, and dynamic camera work.', cats: ['all', '3d'] },
+  { id: 'G9XeQCUgvNY', title: '3D Cartoon — Production 3', desc: 'Full 3D cartoon sequence bringing whimsical characters and imaginative settings to screen.', cats: ['all', '3d'] },
+  { id: 'coc6Sw8BAcY', title: '3D Cartoon — Production 4', desc: 'Immersive 3D animated adaptation designed to captivate families and young readers.', cats: ['all', '3d'] },
+  { id: 'Xeto4CMwvzA', title: 'Book-to-Video Trailer — 1', desc: 'Fast-paced cinematic book trailer engineered to hook viewers in the first three seconds.', cats: ['all', 'trailer'] },
+  { id: '-OarJ1RwgD0', title: 'Book-to-Video Trailer — 2', desc: 'High-tension promotional trailer pairing dramatic visuals with compelling voiceover.', cats: ['all', 'trailer'] },
+  { id: '158cJ2XGilUH_COAk4Tx1P87pXB0WEZIl', title: 'Book-to-Video Trailer — 3', desc: 'Featured cinematic trailer production showcasing custom visual direction and sound design.', cats: ['all', 'trailer'], source: 'gdrive' },
+
+
 ];
 
 const Showcase = () => {
@@ -580,7 +594,7 @@ const Showcase = () => {
   const filtered = useMemo(() => SHOWCASE_VIDEOS.filter((v) => v.cats.includes(tab)), [tab]);
   // The TV plays the clicked clip (or the first of the tab); the strip below lists the *other* clips, never the one on the TV.
   const featured = filtered.find((v) => v.id === activeId) ?? filtered[0] ?? SHOWCASE_VIDEOS[0];
-  const thumbs = filtered.filter((v) => v.id !== featured.id).slice(0, 3);
+  const thumbs = filtered.filter((v) => v.id !== featured.id);
 
   return (
     <section id="showcase" className="relative bg-white py-14 sm:py-20 scroll-mt-24">
@@ -611,7 +625,7 @@ const Showcase = () => {
                 <iframe
                   key={featured.id}
                   className="absolute inset-0 w-full h-full"
-                  src={`https://www.youtube.com/embed/${featured.id}`}
+                  src={featured.source === 'gdrive' ? `https://drive.google.com/file/d/${featured.id}/preview` : `https://www.youtube.com/embed/${featured.id}`}
                   title={featured.title}
                   loading="lazy"
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
@@ -641,7 +655,13 @@ const Showcase = () => {
                 className="group block text-left shrink-0 w-[80%] max-w-[360px] snap-start md:w-auto md:max-w-none"
               >
                 <div className="relative aspect-video rounded-[16px] overflow-hidden bg-black shadow-sm">
-                  <Image src={`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`} alt={v.title} fill className="object-cover opacity-90 transition-transform duration-500 group-hover:scale-105" unoptimized />
+                  {v.source === 'gdrive' ? (
+                    <div className="absolute inset-0 bg-gradient-to-br from-[#1A2233] via-[#2A3347] to-[#111622] flex items-center justify-center">
+                      <Film className="w-12 h-12 text-white/15" />
+                    </div>
+                  ) : (
+                    <Image src={`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`} alt={v.title} fill className="object-cover opacity-90 transition-transform duration-500 group-hover:scale-105" unoptimized />
+                  )}
                   <span className="absolute inset-0 grid place-items-center">
                     <span className="w-11 h-11 rounded-full bg-white/20 backdrop-blur grid place-items-center ring-1 ring-white/30">
                       <Play className="w-4 h-4 text-white fill-white translate-x-0.5" />
@@ -681,8 +701,87 @@ const TeamCard = ({ item, n }: { item: typeof TEAM[number]; n: number }) => (
   </div>
 );
 
+const VISUAL_REFERENCES = [
+  {
+    title: 'Blood and Moonlight — Visual Style Comparison',
+    desc: 'Side-by-side visual style reference exploring tone, lighting, and atmosphere for dark fantasy adaptation.',
+    size: '19.1 MB · PDF',
+    href: '/sources/Blood%20and%20Moonlight%20Visual%20Style%20Comparison.pdf',
+    tag: 'Visual Style Guide',
+  },
+  {
+    title: 'Sky Breakers — Characters & Visual Comparison',
+    desc: 'Side-by-side character design sheets and visual direction benchmarks for animated worldbuilding.',
+    size: '6.3 MB · PDF',
+    href: '/sources/Sky%20Breakers__Side%20By%20Side%20Characters%20%26%20Visual%20Comparision.pdf',
+    tag: 'Character Comparison',
+  },
+  {
+    title: 'The Broken Hour — Stylized 3D Visual Reference Book',
+    desc: 'Comprehensive stylized 3D visual reference book covering environments, character rigs, and color keys.',
+    size: '37.5 MB · PDF',
+    href: '/sources/The%20Broken%20Hour%20-%20Stylized%203D%20Visual%20Reference%20Book.pdf',
+    tag: '3D Reference Book',
+  },
+];
+
+const VisualReferences = () => (
+  <section className="relative py-14 sm:py-20" style={{ backgroundColor: CREAM }}>
+    <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
+      <SectionHeading
+        eyebrow="Production Lookbooks"
+        sub="Explore our character sheets and visual style comparison books. Click any PDF below to open it in a new tab."
+      >
+        Visual Style &amp; Character Reference Books
+      </SectionHeading>
+
+      <div className={`${MOBILE_ROW} mt-10 gap-5 pb-4 md:pb-0 md:grid md:grid-cols-3 md:gap-6`}>
+        {VISUAL_REFERENCES.map((doc, i) => (
+          <Reveal key={doc.title} delay={i * 0.08} className="shrink-0 w-[82%] max-w-[380px] snap-start md:w-auto md:max-w-none">
+            <a
+              href={doc.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group h-full flex flex-col rounded-[20px] bg-white ring-1 ring-black/[0.06] shadow-sm overflow-hidden hover:shadow-lg hover:-translate-y-1 transition-all"
+            >
+              <div className="relative aspect-[16/10] bg-gradient-to-br from-[#1A2233] via-[#263147] to-[#121824] p-5 flex flex-col justify-between">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="rounded-full bg-[#F1B300] text-[#1A2233] text-[10px] font-bold uppercase tracking-wide px-2.5 py-1">
+                    {doc.tag}
+                  </span>
+                  <span className="rounded-full bg-white/10 text-white/80 text-[10px] font-semibold px-2.5 py-1">
+                    {doc.size}
+                  </span>
+                </div>
+                <div className="flex items-center justify-center my-auto">
+                  <span className="w-14 h-14 rounded-2xl bg-white/10 ring-1 ring-white/20 grid place-items-center group-hover:scale-110 transition-transform">
+                    <FileText size={26} className="text-[#F1B300]" />
+                  </span>
+                </div>
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-white/80 group-hover:text-[#F1B300] transition-colors">
+                  Click to view PDF <ExternalLink size={12} />
+                </span>
+              </div>
+
+              <div className="p-5 flex-1 flex flex-col">
+                <h3 className="font-['Poppins'] font-bold text-[16px] text-[#1A2233] leading-snug group-hover:text-[#B07E00] transition-colors">
+                  {doc.title}
+                </h3>
+                <p className="mt-2 text-[13px] text-neutral-500 leading-[1.55] flex-1">{doc.desc}</p>
+                <span className="mt-4 inline-flex items-center gap-1.5 text-[13px] font-bold text-[#1A2233]">
+                  Open PDF in New Tab <ArrowRight size={14} className="text-[#F1B300] transition-transform group-hover:translate-x-1" />
+                </span>
+              </div>
+            </a>
+          </Reveal>
+        ))}
+      </div>
+    </div>
+  </section>
+);
+
 const CreativeTeam = () => (
-  <section className="relative bg-white py-14 sm:py-20">
+  <section className="relative bg-white pt-4 sm:pt-6 pb-14 sm:pb-20">
     <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
       <SectionHeading eyebrow="The Duck Advantage" sub="We combine the editorial rigor of veteran book editors with the visual wizardry of Hollywood animators.">
         Your Story. Your Vision. Our Creative Team.
@@ -809,6 +908,7 @@ export default function BookToFilmPage() {
       <HowItWorks />
       <Genres />
       <Showcase />
+      <VisualReferences />
       <CreativeTeam />
       <Booking />
       <Faq />

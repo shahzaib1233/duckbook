@@ -34,7 +34,7 @@ export function OrganizationJsonLd() {
     },
     contactPoint: {
       '@type': 'ContactPoint',
-      telephone: '+1-346-463-7721',
+      telephone: '+1-346-488-5750',
       contactType: 'customer service',
       email: 'contact@duckbookwriters.com',
     },

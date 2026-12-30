@@ -69,7 +69,7 @@ export async function POST(request: NextRequest) {
           </div>
 
           <p style="font-size: 14px; color: #555; line-height: 1.6; margin: 0 0 10px;">
-            If you need to reschedule, simply click the link above and choose a new time. For any questions, call us at <strong>+1 (346) 463-7721</strong>.
+            If you need to reschedule, simply click the link above and choose a new time. For any questions, call us at <strong>+1 (346) 488-5750</strong>.
           </p>
           <p style="font-size: 14px; color: #555; margin: 0;">
             Looking forward to meeting you!<br><strong>Duck Book Writers Team</strong>
