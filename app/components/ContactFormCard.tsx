@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useId, useState } from 'react';
 
 /* Same form + same APIs as the home-page contact form (HeroFormSection),
    packaged as a standalone card so landing pages can embed it. */
@@ -29,6 +29,7 @@ const LABEL = "block font-['Poppins'] font-medium text-sm text-[#1A1A1A] mb-1";
 
 const ContactFormCard = ({ defaultProject = '', source = 'Contact Form' }: Props) => {
   const initial = { name: '', email: '', contact: '', project: defaultProject, budget: '' };
+  const uid = useId();
   const [formData, setFormData] = useState(initial);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [status, setStatus] = useState<'idle' | 'success' | 'error'>('idle');
@@ -108,23 +109,23 @@ const ContactFormCard = ({ defaultProject = '', source = 'Contact Form' }: Props
     <div className="h-full bg-yellow-400 rounded-[24px] p-6 sm:p-8 shadow-lg">
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
-          <label htmlFor="btf-name" className={LABEL}>Full Name *</label>
-          <input id="btf-name" name="name" type="text" required value={formData.name} onChange={handleChange} className={FIELD} placeholder="Enter your full name" />
+          <label htmlFor={`${uid}name`} className={LABEL}>Full Name *</label>
+          <input id={`${uid}name`} name="name" type="text" required value={formData.name} onChange={handleChange} className={FIELD} placeholder="Enter your full name" />
         </div>
 
         <div>
-          <label htmlFor="btf-email" className={LABEL}>Email Address *</label>
-          <input id="btf-email" name="email" type="email" required value={formData.email} onChange={handleChange} className={FIELD} placeholder="Enter your email address" />
+          <label htmlFor={`${uid}email`} className={LABEL}>Email Address *</label>
+          <input id={`${uid}email`} name="email" type="email" required value={formData.email} onChange={handleChange} className={FIELD} placeholder="Enter your email address" />
         </div>
 
         <div>
-          <label htmlFor="btf-contact" className={LABEL}>Contact Number *</label>
-          <input id="btf-contact" name="contact" type="tel" required value={formData.contact} onChange={handleChange} className={FIELD} placeholder="Enter your contact number" />
+          <label htmlFor={`${uid}contact`} className={LABEL}>Contact Number *</label>
+          <input id={`${uid}contact`} name="contact" type="tel" required value={formData.contact} onChange={handleChange} className={FIELD} placeholder="Enter your contact number" />
         </div>
 
         <div>
-          <label htmlFor="btf-project" className={LABEL}>Project/Services *</label>
-          <select id="btf-project" name="project" required value={formData.project} onChange={handleChange} className={`${FIELD} appearance-none`} style={selectStyle}>
+          <label htmlFor={`${uid}project`} className={LABEL}>Project/Services *</label>
+          <select id={`${uid}project`} name="project" required value={formData.project} onChange={handleChange} className={`${FIELD} appearance-none`} style={selectStyle}>
             <option value="">Select a project/service</option>
             <option value="ghost writing">Ghost Writing</option>
             <option value="publishing">Publishing</option>
@@ -138,8 +139,8 @@ const ContactFormCard = ({ defaultProject = '', source = 'Contact Form' }: Props
         </div>
 
         <div>
-          <label htmlFor="btf-budget" className={LABEL}>Budget (Optional)</label>
-          <select id="btf-budget" name="budget" value={formData.budget} onChange={handleChange} className={`${FIELD} appearance-none`} style={selectStyle}>
+          <label htmlFor={`${uid}budget`} className={LABEL}>Budget (Optional)</label>
+          <select id={`${uid}budget`} name="budget" value={formData.budget} onChange={handleChange} className={`${FIELD} appearance-none`} style={selectStyle}>
             <option value="">Select budget range</option>
             <option value="Under $500">Under $500</option>
             <option value="$500 - $1,000">$500 - $1,000</option>

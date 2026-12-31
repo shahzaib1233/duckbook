@@ -13,8 +13,7 @@ import {
   Award,
   Clock
 } from 'lucide-react';
-import CalendlyWidget from './CalendlyWidget';
-import { CALENDLY_LINK } from '../config/constants';
+import ContactButton from './ContactButton';
 
 const Services = () => {
 
@@ -311,8 +310,7 @@ const Services = () => {
                       whileHover={{ scale: 1.02 }}
                       whileTap={{ scale: 0.98 }}
                     >
-                      <CalendlyWidget 
-                        url={CALENDLY_LINK}
+                      <ContactButton 
                         text="Learn More"
                         size="md"
                         fullWidth={true}
@@ -652,8 +650,7 @@ const Services = () => {
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >
-              <CalendlyWidget 
-                url={CALENDLY_LINK}
+              <ContactButton 
                 text="Get Started Today"
                 size="lg"
                 className="bg-[#FFBE02] hover:bg-[#e6aa02] text-[#040404] font-['Poppins'] font-semibold px-6 sm:px-8 py-2 rounded-[50px] text-sm sm:text-base lg:text-[18px] transition-all duration-300 hover-lift smooth-transition flex items-center justify-center gap-3 mx-auto group/btn"

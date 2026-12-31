@@ -28,7 +28,7 @@ import PublishingProcess from './components/PublishingProcess';
 import ReadyToPublish from './components/ReadyToPublish';
 import Authors from './components/Authors';
 import NewsEvents from './components/NewsEvents';
-import CalendlySection from './components/CalendlySection';
+import ContactSection from './components/ContactSection';
 import Footer from './components/Footer';
 import AnimatedSection from './components/AnimatedSection';
 
@@ -78,7 +78,7 @@ export default function Home() {
         <NewsEvents />
       </AnimatedSection>
       <AnimatedSection delay={1.3}>
-        <CalendlySection />
+        <ContactSection />
       </AnimatedSection>
       <Footer />
     </main>

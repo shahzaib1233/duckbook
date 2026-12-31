@@ -8,7 +8,7 @@ import { Barlow, Barlow_Condensed } from 'next/font/google';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, Star, Play, ThumbsUp, Share2, Flag, BadgeCheck } from 'lucide-react';
 import Footer from '../components/Footer';
-import CalendlyInlineEmbed from '../components/CalendlyInlineEmbed';
+import ContactFormCard from '../components/ContactFormCard';
 
 /** Children-book card gradient, sampled top-to-bottom from the Figma art */
 const CHILDREN_GRADIENT =
@@ -157,7 +157,7 @@ const Hero = () => (
         className="mt-5 sm:mt-7 flex justify-center"
       >
         <Link
-          href="#calendly"
+          href="#contact"
           className="group inline-flex items-center gap-2.5 bg-[#FF0000] hover:bg-[#e00000] text-white font-bold text-[14px] sm:text-base lg:text-[17px] pl-2 pr-6 sm:pr-7 py-1.5 rounded-full shadow-[0_14px_34px_-12px_rgba(255,0,0,0.65)] transition-all hover:scale-[1.02]"
         >
           <span className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white flex items-center justify-center shrink-0">
@@ -193,7 +193,7 @@ const Hero = () => (
 );
 
 /* -------------------------------------------------------------------------- */
-/*  STATS + CALENDLY                                                          */
+/*  STATS + CONTACT                                                           */
 /* -------------------------------------------------------------------------- */
 
 const STATS = [
@@ -202,28 +202,10 @@ const STATS = [
   { icon: '/youtube-page/Smile_emoji_icon.png', value: '95%', label: 'Happy Authors' },
 ];
 
-/** Fixed booking height — Calendly scrolls inside the card instead of stretching the page. */
-const BOOKING_H = 660;
-/** Calendly's two-column card (and its time-slot step) needs ~700px of height to show without scrolling. */
-const BOOKING_H_WIDE = 720;
+const BookingCard = () => <ContactFormCard defaultProject="book to youtube" source="YT Sharks Page" />;
 
-const BookingCard = ({ id, wide = false }: { id: string; wide?: boolean }) => {
-  const h = wide ? BOOKING_H_WIDE : BOOKING_H;
-  return (
-    <div
-      className={
-        wide
-          ? 'overflow-hidden rounded-[24px] sm:rounded-[28px] bg-[#FAFAFA]'
-          : 'overflow-hidden rounded-[24px] sm:rounded-[28px] border border-zinc-200/70 bg-white shadow-[0_18px_50px_-24px_rgba(15,23,42,0.22)]'
-      }
-    >
-      <CalendlyInlineEmbed containerId={id} heightPx={h} heightPxMobile={h} className="w-full" />
-    </div>
-  );
-};
-
-const StatsAndCalendly = () => (
-  <section id="calendly" className="relative py-10 sm:py-12 lg:py-16 bg-white scroll-mt-28">
+const StatsAndContact = () => (
+  <section id="contact" className="relative py-10 sm:py-12 lg:py-16 bg-white scroll-mt-28">
     <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
       <div className="grid grid-cols-1 md:grid-cols-[minmax(0,0.38fr)_minmax(0,0.62fr)] gap-5 lg:gap-7 items-stretch">
         {/* Stats card */}
@@ -265,7 +247,7 @@ const StatsAndCalendly = () => (
           transition={{ duration: 0.5, delay: 0.1 }}
           className="min-w-0"
         >
-          <BookingCard id="calendly-sharks-top" />
+          <BookingCard />
         </motion.div>
       </div>
     </div>
@@ -746,7 +728,7 @@ const JoinAuthors = () => (
 );
 
 /* -------------------------------------------------------------------------- */
-/*  RIGHT FIT + CALENDLY                                                      */
+/*  RIGHT FIT + CONTACT                                                       */
 /* -------------------------------------------------------------------------- */
 
 const FOR_YOU = [
@@ -849,12 +831,14 @@ const RightFit = () => (
         transition={{ duration: 0.5, delay: 0.15 }}
         className="mt-10 sm:mt-12 w-full"
       >
-        <BookingCard id="calendly-sharks-bottom" wide />
+        <div className="max-w-xl mx-auto">
+          <BookingCard />
+        </div>
       </motion.div>
 
       <div className="mt-8 sm:mt-10 flex justify-center">
         <Link
-          href="#calendly"
+          href="#contact"
           className="inline-flex items-center justify-center bg-[#F1B300] hover:bg-[#dba200] text-white font-bold text-sm sm:text-base lg:text-[18px] px-7 sm:px-10 py-2.5 sm:py-3 rounded-full shadow-[0_14px_32px_-14px_rgba(241,179,0,0.7)] transition-all hover:scale-[1.02]"
         >
           Book Meeting
@@ -873,7 +857,7 @@ export default function YtSharksPage() {
     <main className="min-h-screen bg-white overflow-x-hidden">
       <Header />
       <Hero />
-      <StatsAndCalendly />
+      <StatsAndContact />
       <VideosWeCreated />
       <VideoConversionServices />
       <HowItWorks />

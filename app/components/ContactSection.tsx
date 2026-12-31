@@ -1,9 +1,9 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import CalendlyInlineEmbed from './CalendlyInlineEmbed';
+import ContactFormCard from './ContactFormCard';
 
-const CalendlySection = () => {
+const ContactSection = () => {
   return (
     <section className="py-20 sm:py-24 lg:py-28 bg-gradient-to-br from-[#FDFDFD] via-[#F8F9FA] to-[#F5F6FF] relative overflow-hidden">
       {/* Background decoration */}
@@ -28,7 +28,7 @@ const CalendlySection = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.3, delay: 0.1 }}
           >
-            Reserve Your <span className="text-yellow-500">Spot.</span>
+            Get In <span className="text-yellow-500">Touch.</span>
           </motion.h2>
 
           <motion.p
@@ -38,7 +38,7 @@ const CalendlySection = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.3, delay: 0.2 }}
           >
-            30 Minute Meeting - Duck Book Writers
+            Tell us about your book
           </motion.p>
 
           <motion.p
@@ -48,27 +48,22 @@ const CalendlySection = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.3, delay: 0.25 }}
           >
-            Book a free consultation with our team to discuss your book publishing needs and discover how we can help bring your story to life.
+            Send us your details and our team will get back to you to discuss your book publishing needs and discover how we can help bring your story to life.
           </motion.p>
         </motion.div>
 
         <motion.div
-          className="bg-white rounded-[20px] sm:rounded-[26px] shadow-xl p-2 sm:p-4 lg:p-6 overflow-hidden"
+          className="max-w-xl mx-auto"
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5, delay: 0.3 }}
         >
-          <CalendlyInlineEmbed
-            containerId="calendly-inline-embed"
-            heightPx={620}
-            heightPxMobile={560}
-            className="w-full"
-          />
+          <ContactFormCard source="Home Page Contact" />
         </motion.div>
       </div>
     </section>
   );
 };
 
-export default CalendlySection;
+export default ContactSection;

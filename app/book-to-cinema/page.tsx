@@ -6,7 +6,7 @@ import Link from 'next/link';
 import Footer from '../components/Footer';
 import { motion, AnimatePresence, useInView } from 'framer-motion';
 import { CheckCircle2, Lock, PlayCircle, ChevronLeft, ChevronRight, X, Menu, Search, Mic, Bell, Share2, MoreVertical } from 'lucide-react';
-import { CALENDLY_LINK, COMPANY_NAME, CONTACT_EMAIL, CONTACT_PHONE } from '../config/constants';
+import { CONTACT_PAGE_HREF, COMPANY_NAME, CONTACT_EMAIL, CONTACT_PHONE } from '../config/constants';
 import Header from '../components/Header';
 
 const ACCENT = '#FFBE02';
@@ -14,9 +14,7 @@ const ACCENT = '#FFBE02';
 // ─── CTA BUTTON ──────────────────────────────────────────────────────────────
 const CTAButton = ({ text = 'BOOK YOUR FREE STRATEGY CALL →', className = '' }: { text?: string; className?: string }) => (
   <a
-    href={CALENDLY_LINK}
-    target="_blank"
-    rel="noopener noreferrer"
+    href={CONTACT_PAGE_HREF}
     className={`inline-block bg-[#FFBE02] hover:bg-[#e6aa02] text-black font-bold uppercase tracking-widest text-sm px-8 py-4 rounded-full transition-all duration-200 shadow-lg hover:shadow-xl hover:-translate-y-0.5 ${className}`}
   >
     {text}

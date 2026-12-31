@@ -2,8 +2,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
-import CalendlyWidget from './CalendlyWidget';
-import { CALENDLY_LINK } from '../config/constants';
+import ContactButton from './ContactButton';
 
 // Book data structure
 interface BookCover {
@@ -275,8 +274,7 @@ const Hero = () => {
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
         >
-          <CalendlyWidget 
-            url={CALENDLY_LINK}
+          <ContactButton 
             text="Publish My Book"
             size="md"
             className="bg-yellow-400 hover:bg-yellow-500 text-black font-semibold"

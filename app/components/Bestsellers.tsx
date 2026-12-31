@@ -4,7 +4,6 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { useRef } from 'react';
-import CalendlyWidget from './CalendlyWidget';
 
 const Bestsellers = () => {
   const sectionRef = useRef(null);
